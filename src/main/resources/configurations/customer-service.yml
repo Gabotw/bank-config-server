@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  data:
+    mongodb:
+      # Database per service: cada microservicio tiene su propia base
+      uri: ${MONGO_URI:mongodb://localhost:27017/customer_db}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Caché de clientes (datos maestros consultados por account-service y credit-service)
+customer:
+  cache:
+    ttl: 10m

@@ -1,0 +1,42 @@
+server:
+  port: 8082
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/account_db}
+
+# URLs lógicas (Eureka + LoadBalancer)
+clients:
+  customer-url: http://customer-service
+  credit-url: http://credit-service
+
+# Timeout de llamadas entre microservicios (circuit breaker)
+resilience:
+  timeout: 2s
+
+# Condiciones de cada producto pasivo
+account:
+  vip-minimum-daily-average: 500.00
+  # Cierre mensual automático: día 1 a la 01:00 (cobra mantenimiento y revisa promedio VIP)
+  closing:
+    cron: "0 0 1 1 * *"
+  products:
+    SAVINGS:
+      maintenance-fee: 0.00
+      monthly-movement-limit: 20
+      free-transactions: 10
+      transaction-fee: 2.00
+      minimum-opening-amount: 0.00
+    CHECKING:
+      maintenance-fee: 15.00
+      free-transactions: 20
+      transaction-fee: 1.50
+      minimum-opening-amount: 0.00
+    FIXED_TERM:
+      maintenance-fee: 0.00
+      monthly-movement-limit: 1
+      free-transactions: 1
+      transaction-fee: 0.00
+      minimum-opening-amount: 500.00
+      operation-day: 15

@@ -1,0 +1,17 @@
+server:
+  port: 8083
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/credit_db}
+
+clients:
+  customer-url: http://customer-service
+
+resilience:
+  timeout: 2s
+
+credit:
+  # Días para pagar desde el desembolso o el primer consumo
+  payment-term-days: 30

@@ -1,0 +1,14 @@
+server:
+  port: ${PORT:8888}
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Carpeta con la configuración de cada microservicio (puede cambiarse por un repo Git)
+          search-locations: ${CONFIG_LOCATION:classpath:/configurations}
